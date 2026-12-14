@@ -24,6 +24,12 @@ dependencies {
 }
 
 tasks {
+    shadowJar {
+        dependencies {
+            exclude(dependency("com.google.code.gson:gson:.*"))
+        }
+    }
+
     named<RunWaterfall>("runWaterfall") {
         val mcVersion = "1.21"
         waterfallVersion(mcVersion)

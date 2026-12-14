@@ -21,6 +21,7 @@ package com.github.retrooper.packetevents.wrapper.play.client;
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.player.HumanoidArm;
+import com.github.retrooper.packetevents.util.adventure.AdventureIndexUtil;
 import com.github.retrooper.packetevents.wrapper.common.client.WrapperCommonClientSettings;
 import net.kyori.adventure.util.Index;
 
@@ -50,7 +51,7 @@ public class WrapperPlayClientSettings extends WrapperCommonClientSettings<Wrapp
 
     @Deprecated
     public ChatVisibility getVisibility() {
-        return ChatVisibility.MODERN_INDEX.valueOrThrow(super.getChatVisibility());
+        return AdventureIndexUtil.indexValueOrThrow(ChatVisibility.MODERN_INDEX, super.getChatVisibility());
     }
 
     @Deprecated

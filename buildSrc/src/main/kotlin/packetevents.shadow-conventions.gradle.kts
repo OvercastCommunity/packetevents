@@ -1,7 +1,3 @@
-import com.github.jengelman.gradle.plugins.shadow.internal.DependencyFilter
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-import org.gradle.kotlin.dsl.register
-
 plugins {
     `java-library`
     com.gradleup.shadow
