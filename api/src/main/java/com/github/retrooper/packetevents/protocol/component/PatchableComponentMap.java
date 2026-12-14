@@ -103,7 +103,7 @@ public class PatchableComponentMap implements IComponentMap {
         int absentCount = wrapper.readVarInt();
         int totalCount = presentCount + absentCount;
         if (presentCount == 0 && absentCount == 0) {
-            return new PatchableComponentMap(base);
+            return new PatchableComponentMap(base, wrapper.getRegistryHolder());
         }
 
         if (presentCount < 0 || absentCount < 0) {
@@ -131,7 +131,7 @@ public class PatchableComponentMap implements IComponentMap {
                 expectedReaderIndex = -1;
             }
             // read component value
-            Object value = type.read(wrapper);
+            Object value = wrapper.readComponentValue(type);
             // if this component is length-prefixed, verify the reader index changed to the expected value
             if (expectedReaderIndex != -1) {
                 int readerIndex = ByteBufHelper.readerIndex(wrapper.buffer);
@@ -240,7 +240,7 @@ public class PatchableComponentMap implements IComponentMap {
     @Override
     public PatchableComponentMap withRegistries(IRegistryHolder registries) {
         if (this.registries != registries) {
-            return new PatchableComponentMap(this.base, this.patches, this.registries);
+            return new PatchableComponentMap(this.base, this.patches, registries);
         }
         return this;
     }
